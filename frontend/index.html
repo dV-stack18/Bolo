@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolo — Ambient Voice Triage for Indian Clinics</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; }
+    header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 10px; background: #0d9488; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; }
+    h1 { margin: 0; font-size: 20px; }
+    .pill { font-size: 12px; background: #ccfbf1; color: #115e59; padding: 3px 10px; border-radius: 99px; margin-left: 6px; font-weight: 600; }
+    .subtitle { margin: 2px 0 0; font-size: 12px; color: #64748b; }
+    .status { font-size: 12px; font-weight: 600; background: #d1fae5; color: #065f46; padding: 5px 12px; border-radius: 99px; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 768px) { main { grid-template-columns: 1fr; } }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+    h2 { margin: 0 0 6px; font-size: 18px; }
+    .desc { margin: 0 0 20px; font-size: 13px; color: #64748b; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 14px; margin-bottom: 20px; }
+    .rec-box { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 32px 16px; text-align: center; background: #f8fafc; }
+    #recordBtn { width: 80px; height: 80px; border-radius: 50%; border: none; background: #0d9488; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+    #recordBtn.recording { background: #dc2626; box-shadow: 0 4px 12px rgba(220,38,38,0.3); }
+    #recordStatus { margin: 14px 0 4px; font-size: 14px; font-weight: 600; color: #334155; }
+    #timer { margin: 0; font-size: 12px; color: #94a3b8; }
+    .footer-bar { margin-top: 20px; padding-top: 16px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+    .sample-btn { background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .sample-btn:hover { background: #ccfbf1; }
+    .hidden { display: none !important; }
+    .empty { text-align: center; padding: 60px 16px; color: #94a3b8; font-size: 14px; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px; text-transform: uppercase; }
+    .red { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .amber { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .green { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .alert { padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; font-size: 13px; }
+    .box-title { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin: 0 0 4px; }
+    .soap-label { font-weight: 700; color: #115e59; }
+    .readback { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .speak-btn { margin-top: 8px; background: #0d9488; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">B</div>
+      <div>
+        <h1>Bolo <span class="pill">Clinical Voice Triage</span></h1>
+        <p class="subtitle">Speak naturally in Hindi, Hinglish, or regional languages — instant SOAP notes for doctors</p>
+      </div>
+    </div>
+    <span class="status">Backend Connected</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <div>
+        <h2>1. Patient Symptom Intake</h2>
+        <p class="desc">Tap Record while the patient describes how they feel in their own language.</p>
+        <label for="languageSelect">Patient Language</label>
+        <select id="languageSelect">
+          <option value="Hindi">Hindi (हिन्दी)</option>
+          <option value="Hinglish">Hinglish</option>
+          <option value="Marathi">Marathi (मराठी)</option>
+          <option value="Tamil">Tamil (தமிழ்)</option>
+          <option value="Bengali">Bengali (বাংলা)</option>
+          <option value="English">Indian English</option>
+        </select>
+        <div class="rec-box">
+          <button id="recordBtn" type="button">Record</button>
+          <p id="recordStatus">Tap to start recording patient voice</p>
+          <p id="timer">00:00</p>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span style="font-size:12px;color:#64748b;">Testing without a mic?</span>
+        <button id="sampleBtn" type="button" class="sample-btn">Run Sample Patient Case</button>
+      </div>
+    </section>
+
+    <section class="card" style="justify-content:flex-start;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;">2. Doctor SOAP Summary</h2>
+        <span id="triageBadge" class="badge hidden"></span>
+      </div>
+
+      <div id="emptyState" class="empty">
+        Record a patient's symptoms or click <strong>Run Sample Patient Case</strong> to generate a structured clinical note.
+      </div>
+
+      <div id="loadingState" class="empty hidden" style="color:#0f766e;font-weight:600;">
+        Transcribing speech, structuring SOAP note, and preparing patient read-back...
+      </div>
+
+      <div id="resultPanel" class="hidden">
+        <div id="triageAlertBox" class="alert"></div>
+
+        <div class="box">
+          <p class="box-title">Spoken Transcript</p>
+          <p id="transcriptOrig" style="margin:0;font-style:italic;"></p>
+          <p id="transcriptEng" style="margin:4px 0 0;font-size:12px;color:#64748b;"></p>
+        </div>
+
+        <div class="box"><span class="soap-label">S — Subjective:</span> <span id="soapS"></span></div>
+        <div class="box"><span class="soap-label">O — Objective:</span> <span id="soapO"></span></div>
+        <div class="box"><span class="soap-label">A — Assessment:</span> <span id="soapA"></span></div>
+        <div class="box"><span class="soap-label">P — Plan:</span> <span id="soapP"></span></div>
+
+        <div class="readback">
+          <p class="box-title" style="color:#134e4a;">Patient Audio Read-Back (Mother Tongue)</p>
+          <p id="readbackText" style="margin:0;font-size:13px;color:#042f2e;"></p>
+          <button id="speakBtn" type="button" class="speak-btn">Play Voice Instructions</button>
+          <audio id="readbackAudio" controls class="hidden" style="width:100%;margin-top:8px;"></audio>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "http://localhost:8000";
+    let mediaRecorder, audioChunks = [], isRecording = false, timerInterval, seconds = 0, currentReadback = "";
+
+    function speakText(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = "hi-IN";
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    async function sendTriageRequest(formData) {
+      document.getElementById("emptyState").classList.add("hidden");
+      document.getElementById("resultPanel").classList.add("hidden");
+      document.getElementById("loadingState").classList.remove("hidden");
+
+      try {
+        const res = await fetch(`${API_BASE}/api/triage`, { method: "POST", body: formData });
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        renderResult(data);
+      } catch (err) {
+        alert("Backend error: " + err.message + "\nMake sure uvicorn is running on port 8000!");
+        document.getElementById("loadingState").classList.add("hidden");
+        document.getElementById("emptyState").classList.remove("hidden");
+      }
+    }
+
+    function renderResult(data) {
+      document.getElementById("loadingState").classList.add("hidden");
+      document.getElementById("resultPanel").classList.remove("hidden");
+
+      const badge = document.getElementById("triageBadge");
+      const alertBox = document.getElementById("triageAlertBox");
+      badge.classList.remove("hidden", "red", "amber", "green");
+      alertBox.classList.remove("red", "amber", "green");
+
+      const tone = data.triage_level === "RED_FLAG" ? "red" : (data.triage_level === "URGENT" ? "amber" : "green");
+      badge.classList.add(tone);
+      alertBox.classList.add(tone);
+      badge.textContent = data.triage_level.replace("_", " ");
+      alertBox.textContent = "Triage Alert: " + data.triage_reason;
+
+      document.getElementById("transcriptOrig").textContent = `"${data.transcript_original}"`;
+      document.getElementById("transcriptEng").textContent = `English: ${data.transcript_english}`;
+      document.getElementById("soapS").textContent = data.soap_note.subjective;
+      document.getElementById("soapO").textContent = data.soap_note.objective;
+      document.getElementById("soapA").textContent = data.soap_note.assessment;
+      document.getElementById("soapP").textContent = data.soap_note.plan;
+    
+      currentReadback = data.patient_readback_text;
+     document.getElementById("readbackText").textContent = currentReadback;
+
+      const audioEl = document.getElementById("readbackAudio");
+      if (data.audio_base64) {
+        audioEl.src = `data:audio/mp3;base64,${data.audio_base64}`;
+        audioEl.classList.remove("hidden");
+        audioEl.play().catch(() => {});
+      } else {
+        audioEl.classList.add("hidden");
+        speakText(currentReadback);
+      }
+    }
+
+    document.getElementById("speakBtn").addEventListener("click", () => speakText(currentReadback));
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      const fd = new FormData();
+      fd.append("language", document.getElementById("languageSelect").value);
+      fd.append("use_sample", "true");
+      sendTriageRequest(fd);
+    });
+
+    document.getElementById("recordBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("recordBtn");
+      const status = document.getElementById("recordStatus");
+      const timer = document.getElementById("timer");
+      if (!isRecording) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            const fd = new FormData();
+            fd.append("audio", blob, "patient_voice.webm");
+            fd.append("language", document.getElementById("languageSelect").value);
+            sendTriageRequest(fd);
+          };
+          mediaRecorder.start();
+          isRecording = true;
+          seconds = 0;
+          timer.textContent = "00:00";
+          timerInterval = setInterval(() => {
+            seconds++;
+            timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+          }, 1000);
+          btn.textContent = "Stop";
+          btn.classList.add("recording");
+          status.textContent = "Listening... tap Stop when finished";
+        } catch (err) {
+          alert("Microphone access denied or unavailable: " + err.message);
+        }
+      } else {
+        mediaRecorder.stop();
+        isRecording = false;
+        clearInterval(timerInterval);
+        btn.textContent = "Record";
+        btn.classList.remove("recording");
+        status.textContent = "Tap to start recording patient voice";
+      }
+    });
+  </script>
+</body>
+</html>
