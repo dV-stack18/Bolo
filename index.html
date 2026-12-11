@@ -106,7 +106,7 @@
         <div class="btn-row">
           <button id="micBtn" type="button" class="btn-mic">&#127908; Speak (Mic)</button>
           <button id="analyzeBtn" type="button" class="btn-primary">Analyze &amp; Generate SOAP &rarr;</button>
-        </div>
+                  </div>
 
         <div class="hindi-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -131,195 +131,230 @@
           <div class="soap-item"><h4>S — Subjective</h4><p id="outS">Acute heavy chest pain since morning radiating to left arm, associated with profuse sweating.</p></div>
           <div class="soap-item"><h4>O — Objective (Next)</h4><p id="outO">Stat 12-lead ECG, bilateral BP, HR, SpO2, Respiratory Rate.</p></div>
           <div class="soap-item"><h4>A — Assessment</h4><p id="outA">Suspected Acute Coronary Syndrome (ACS) / Unstable Angina.</p></div>
-Use code with caution.
-P — Plan1. Immediate emergency triage.
-2. Stat ECG & Troponin.
-3. Urgent physician consult.
+          <div class="soap-item"><h4>P — Plan</h4><p id="outP">1. Immediate emergency triage.
+2. Stat ECG &amp; Troponin.
+3. Urgent physician consult.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <div class="cols-3">
+    <div class="info-card">
+      <h3>1. Natural Vernacular Speech</h3>
+      <p>Patients speak naturally in Hindi, Hinglish, or regional dialects—eliminating English literacy barriers at clinic registration.</p>
+    </div>
+    <div class="info-card">
+      <h3>2. Automated SOAP &amp; Red Flags</h3>
+      <p>Maps colloquial Indian symptom descriptions into structured English clinical records and highlights life-threatening danger signs.</p>
+    </div>
+    <div class="info-card">
+      <h3>3. Containerized Docker Stack</h3>
+      <p>Full-stack architecture available at <a href="https://github.com" target="_blank" style="color:#34d399;text-decoration:underline;">https://github.com</a> with one-command deployment.</p>
+    </div>
+  </div>
+</div>
 
+<footer>
+  <div class="container">
+    Bolo — Ambient Voice Triage for Indian Clinics &bull; <a href="https://github.com" target="_blank" style="color:#34d399;">https://github.com</a>
+  </div>
+</footer>
+<script>
+  var PRESETS = {
+    chest: "Doctor sahab, subah se mere seene mein bhari dard ho raha hai, baaye haath tak ja raha hai aur bahut paseena aa raha hai.",
+    fever: "Teen din se tez bukhar aa raha hai, sar mein dard hai aur aankhon ke peeche dard aur body ache ho raha hai.",
+    child: "Mere 4 saal ke bete ko kal raat se tez bukhar hai aur aaj subah se uski saans bahut tez chal rahi hai, pasliyan chal rahi hain."
+  };
 
-1. Natural Vernacular Speech
-Patients speak naturally in Hindi, Hinglish, or regional dialects—eliminating English literacy barriers at clinic registration.
-2. Automated SOAP & Red Flags
-Maps colloquial Indian symptom descriptions into structured English clinical records and highlights life-threatening danger signs.
-3. Containerized Docker Stack
-Full-stack architecture available at github.com/dV-stack18/Bolo with one-command deployment.
-Bolo — Ambient Voice Triage for Indian Clinics • github.com
+  document.getElementById("engineMode").addEventListener("change", function() {
+    document.getElementById("apiKey").style.display = this.value === "openai" ? "inline-block" : "none";
+  });
 
-var PRESETS = {
-chest: "Doctor sahab, subah se mere seene mein bhari dard ho raha hai, baaye haath tak ja raha hai aur bahut paseena aa raha hai.",
-fever: "Teen din se tez bukhar aa raha hai, sar mein dard hai aur aankhon ke peeche dard aur body ache ho raha hai.",
-child: "Mere 4 saal ke bete ko kal raat se tez bukhar hai aur aaj subah se uski saans bahut tez chal rahi hai, pasliyan chal rahi hain."
-};
-document.getElementById("engineMode").addEventListener("change", function() {
-document.getElementById("apiKey").style.display = this.value === "openai" ? "inline-block" : "none";
-});
-document.getElementById("quickFill").addEventListener("change", function() {
-if (this.value && PRESETS[this.value]) {
-document.getElementById("patientInput").value = PRESETS[this.value];
-processIntake();
-}
-});
-function analyzeLocally(text) {
-var t = text.toLowerCase();
-var sym = new Array();
-var urgent = false;
-var flagReason = "Routine outpatient evaluation. Screen for red-flag progression during consult.";
-var assessment = "Undifferentiated outpatient presentation requiring targeted clinical exam.";
-var objective = "Record baseline vitals: Temperature, BP, Heart Rate, SpO2, Respiratory Rate.";
-var planText = "1. Doctor consultation with pre-structured intake note.\n2. Targeted physical examination.";
-var hindiSummary = "आपके लक्षण दर्ज कर लिए गए हैं और डॉक्टर के लिए अंग्रेजी में क्लिनिकल नोट तैयार कर दिया गया है।";
-if (/seene|chest|chhati|dil/.test(t)) sym.push("chest pain/heaviness");
-if (/paseena|sweat/.test(t)) sym.push("diaphoresis (sweating)");
-if (/saans|breath|ghutan|pasli/.test(t)) sym.push("dyspnea / rapid breathing");
-if (/bukhar|fever|tapman/.test(t)) sym.push("fever");
-if (/sar|head|sir/.test(t)) sym.push("headache");
-if (/pet|stomach|abdom/.test(t)) sym.push("abdominal pain");
-if (/ulti|vomit|chakkar|dizziness|behosh/.test(t)) sym.push("vomiting / dizziness");
-if (/khansi|cough|gala|throat/.test(t)) sym.push("cough / sore throat");
-if (/dast|loose|diarr/.test(t)) sym.push("loose stools");
-var duration = "recent onset";
-if (/subah|morning/.test(t)) duration = "since morning";
-else if (/kal|yesterday|raat/.test(t)) duration = "since yesterday";
-else if (/teen din|3 day|3 din/.test(t)) duration = "for 3 days";
-else if (/do din|2 day|2 din/.test(t)) duration = "for 2 days";
-if (/seene|chest|chhati/.test(t) && /dard|pain|bhari/.test(t)) {
-urgent = true;
-flagReason = "RED FLAG — HIGH PRIORITY: Retrosternal/chest pain with radiation/diaphoresis. Immediate 12-lead ECG & MO consult required.";
-assessment = "Suspected Acute Coronary Syndrome (ACS) / Unstable Angina — rule out acute MI.";
-objective = "Stat 12-lead ECG, bilateral BP, HR, SpO2, auscultation.";
-planText = "1. Immediate priority triage to emergency bay.\n2. Stat 12-lead ECG & cardiac enzymes.\n3. Urgent Medical Officer evaluation.";
-hindiSummary = "आपने सीने में दर्द की शिकायत बताई है। यह गंभीर हो सकता है, इसलिए डॉक्टर को तुरंत प्राथमिकता पर सूचित किया जा रहा है।";
-} else if (/saans|pasli|behosh|unconscious|khoon|blood/.test(t)) {
-urgent = true;
-flagReason = "RED FLAG — URGENT TRIAGE: Respiratory distress / danger signs detected. Immediate pulse oximetry & MO review.";
-assessment = "Acute respiratory compromise or systemic danger sign requiring urgent stabilization.";
-objective = "Immediate SpO2, Respiratory Rate (1 full min), BP, HR, Temp.";
-planText = "1. Immediate SpO2 check & supplemental O2 if < 92%.\n2. Urgent physician assessment.\n3. Stabilize airway/breathing/circulation.";
-hindiSummary = "आपने सांस लेने में तकलीफ या गंभीर लक्षण बताए हैं। आपको तुरंत डॉक्टर को दिखाया जा रहा है।";
-} else if (/bukhar|fever/.test(t)) {
-assessment = "Acute febrile illness — evaluate for Dengue, Malaria, Typhoid, or Viral URI.";
-objective = "Temperature, pulse, BP (pulse pressure), hydration check, throat/chest exam.";
-planText = "1. CBC with platelet count, Dengue NS1 / Malaria antigen if >48h.\n2. Oral hydration & antipyretic (Paracetamol).\n3. Return immediately if vomiting or bleeding develops.";
-hindiSummary = "आपने बुखार और संबंधित लक्षण बताए हैं। डॉक्टर आपकी जांच और आवश्यक ब्लड टेस्ट लिखेंगे।";
-} else if (/pet|stomach|ulti|dast/.test(t)) {
-assessment = "Acute gastroenteritis vs. acute abdomen — assess hydration and tenderness.";
-objective = "Abdominal palpation (guarding/rebound), BP, pulse, skin turgor, Temp.";
-planText = "1. Assess dehydration & start ORS / IV fluids if indicated.\n2. Rule out surgical abdomen.\n3. Symptomatic relief per MO.";
-hindiSummary = "आपने पेट दर्द या उल्टी-दस्त की समस्या बताई है। डॉक्टर जांच करके जरूरी दवा और सलाह देंगे।";
-}
-var symList = sym.length > 0 ? sym.join(", ") : "reported symptoms";
-return {
-urgent: urgent,
-alert: (urgent ? "⚠ " : "● ") + flagReason,
-S: "Patient reports " + symList + " (" + duration + "). Verbatim: "" + text.trim() + """,
-O: objective,
-A: assessment,
-P: planText,
-hindi: hindiSummary
-};
-}
-function renderOutput(r) {
-var al = document.getElementById("triageAlert");
-al.className = r.urgent ? "alert-urgent" : "alert-mod";
-al.innerText = r.alert;
-document.getElementById("outS").innerText = r.S;
-document.getElementById("outO").innerText = r.O;
-document.getElementById("outA").innerText = r.A;
-document.getElementById("outP").innerText = r.P;
-document.getElementById("hindiOutput").innerText = r.hindi;
-}
-function processIntake() {
-var text = document.getElementById("patientInput").value.trim();
-if (!text) return;
-var mode = document.getElementById("engineMode").value;
-var status = document.getElementById("statusBadge");
-if (mode === "openai") {
-var key = document.getElementById("apiKey").value.trim();
-if (!key) { alert("Enter your OpenAI API key or switch to Built-in Clinical Engine."); return; }
-status.innerText = "● Analyzing via GPT-4o-mini...";
-fetch("openai.com", {
-method: "POST",
-headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-body: JSON.stringify({
-model: "gpt-4o-mini",
-response_format: { type: "json_object" },
-messages: [
-{ role: "system", content: "You are Bolo, an Indian PHC clinical triage AI. Return JSON with keys: urgent (boolean), alert (string), S (string), O (string), A (string), P (string), hindi (polite Hindi confirmation read-back)." },
-{ role: "user", content: text }
-]
-})
-})
-.then(function(res) { return res.json(); })
-.then(function(data) {
-renderOutput(JSON.parse(data.choices.item(0).message.content));
-status.innerText = "● Live AI Complete";
-})
-.catch(function() {
-renderOutput(analyzeLocally(text));
-status.innerText = "● Built-in Engine Used";
-});
-return;
-}
-renderOutput(analyzeLocally(text));
-status.innerText = "● Triage Generated";
-}
-document.getElementById("analyzeBtn").addEventListener("click", processIntake);
-var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-var recognition = null;
-var isListening = false;
-document.getElementById("micBtn").addEventListener("click", function() {
-var btn = this;
-var status = document.getElementById("statusBadge");
-if (!SpeechRec) {
-alert("Voice dictation requires Chrome, Edge, or Safari over HTTPS.");
-return;
-}
-if (!isListening) {
-recognition = new SpeechRec();
-recognition.lang = "hi-IN";
-recognition.interimResults = true;
-recognition.onstart = function() {
-isListening = true;
-btn.classList.add("recording");
-btn.innerText = "⏹ Stop Mic";
-status.innerText = "● Listening (Speak Hindi/Hinglish)...";
-};
-recognition.onresult = function(e) {
-var transcript = "";
-for (var i = 0; i < e.results.length; i++) {
-transcript += e.results[i][0].transcript;
-}
-document.getElementById("patientInput").value = transcript;
-};
-recognition.onerror = function(e) {
-isListening = false;
-btn.classList.remove("recording");
-btn.innerHTML = "🎤 Speak (Mic)";
-status.innerText = "● Mic Error (" + e.error + ")";
-};
-recognition.onend = function() {
-isListening = false;
-btn.classList.remove("recording");
-btn.innerHTML = "🎤 Speak (Mic)";
-processIntake();
-};
-recognition.start();
-} else {
-recognition.stop();
-}
-});
-document.getElementById("listenBtn").addEventListener("click", function() {
-if (!("speechSynthesis" in window)) return;
-var utter = new SpeechSynthesisUtterance(document.getElementById("hindiOutput").innerText);
-utter.lang = "hi-IN";
-window.speechSynthesis.cancel();
-window.speechSynthesis.speak(utter);
-});
-document.getElementById("copyBtn").addEventListener("click", function() {
-var note = "BOLO CLINICAL SOAP NOTE\nS: " + document.getElementById("outS").innerText + "\nO: " + document.getElementById("outO").innerText + "\nA: " + document.getElementById("outA").innerText + "\nP: " + document.getElementById("outP").innerText;
-navigator.clipboard.writeText(note);
-document.getElementById("statusBadge").innerText = "● SOAP Copied";
-});
+  document.getElementById("quickFill").addEventListener("change", function() {
+    if (this.value && PRESETS[this.value]) {
+      document.getElementById("patientInput").value = PRESETS[this.value];
+      processIntake();
+    }
+  });
 
+  function analyzeLocally(text) {
+    var t = text.toLowerCase();
+    var sym = new Array();
+    var urgent = false;
+    var flagReason = "Routine outpatient evaluation. Screen for red-flag progression during consult.";
+    var assessment = "Undifferentiated outpatient presentation requiring targeted clinical exam.";
+    var objective = "Record baseline vitals: Temperature, BP, Heart Rate, SpO2, Respiratory Rate.";
+    var planText = "1. Doctor consultation with pre-structured intake note.\n2. Targeted physical examination.";
+    var hindiSummary = "आपके लक्षण दर्ज कर लिए गए हैं और डॉक्टर के लिए अंग्रेजी में क्लिनिकल नोट तैयार कर दिया गया है।";
+
+    if (/seene|chest|chhati|dil/.test(t)) sym.push("chest pain/heaviness");
+    if (/paseena|sweat/.test(t)) sym.push("diaphoresis (sweating)");
+    if (/saans|breath|ghutan|pasli/.test(t)) sym.push("dyspnea / rapid breathing");
+    if (/bukhar|fever|tapman/.test(t)) sym.push("fever");
+    if (/sar|head|sir/.test(t)) sym.push("headache");
+    if (/pet|stomach|abdom/.test(t)) sym.push("abdominal pain");
+    if (/ulti|vomit|chakkar|dizziness|behosh/.test(t)) sym.push("vomiting / dizziness");
+    if (/khansi|cough|gala|throat/.test(t)) sym.push("cough / sore throat");
+    if (/dast|loose|diarr/.test(t)) sym.push("loose stools");
+
+    var duration = "recent onset";
+    if (/subah|morning/.test(t)) duration = "since morning";
+    else if (/kal|yesterday|raat/.test(t)) duration = "since yesterday";
+    else if (/teen din|3 day|3 din/.test(t)) duration = "for 3 days";
+    else if (/do din|2 day|2 din/.test(t)) duration = "for 2 days";
+
+    if (/seene|chest|chhati/.test(t) && /dard|pain|bhari/.test(t)) {
+      urgent = true;
+      flagReason = "RED FLAG — HIGH PRIORITY: Retrosternal/chest pain with radiation/diaphoresis. Immediate 12-lead ECG & MO consult required.";
+      assessment = "Suspected Acute Coronary Syndrome (ACS) / Unstable Angina — rule out acute MI.";
+      objective = "Stat 12-lead ECG, bilateral BP, HR, SpO2, auscultation.";
+      planText = "1. Immediate priority triage to emergency bay.\n2. Stat 12-lead ECG & cardiac enzymes.\n3. Urgent Medical Officer evaluation.";
+      hindiSummary = "आपने सीने में दर्द की शिकायत बताई है। यह गंभीर हो सकता है, इसलिए डॉक्टर को तुरंत प्राथमिकता पर सूचित किया जा रहा है।";
+    } else if (/saans|pasli|behosh|unconscious|khoon|blood/.test(t)) {
+      urgent = true;
+      flagReason = "RED FLAG — URGENT TRIAGE: Respiratory distress / danger signs detected. Immediate pulse oximetry & MO review.";
+      assessment = "Acute respiratory compromise or systemic danger sign requiring urgent stabilization.";
+      objective = "Immediate SpO2, Respiratory Rate (1 full min), BP, HR, Temp.";
+      planText = "1. Immediate SpO2 check & supplemental O2 if < 92%.\n2. Urgent physician assessment.\n3. Stabilize airway/breathing/circulation.";
+      hindiSummary = "आपने सांस लेने में तकलीफ या गंभीर लक्षण बताए हैं। आपको तुरंत डॉक्टर को दिखाया जा रहा है।";
+    } else if (/bukhar|fever/.test(t)) {
+      assessment = "Acute febrile illness — evaluate for Dengue, Malaria, Typhoid, or Viral URI.";
+      objective = "Temperature, pulse, BP (pulse pressure), hydration check, throat/chest exam.";
+      planText = "1. CBC with platelet count, Dengue NS1 / Malaria antigen if >48h.\n2. Oral hydration & antipyretic (Paracetamol).\n3. Return immediately if vomiting or bleeding develops.";
+      hindiSummary = "आपने बुखार और संबंधित लक्षण बताए हैं। डॉक्टर आपकी जांच और आवश्यक ब्लड टेस्ट लिखेंगे।";
+    } else if (/pet|stomach|ulti|dast/.test(t)) {
+      assessment = "Acute gastroenteritis vs. acute abdomen — assess hydration and tenderness.";
+      objective = "Abdominal palpation (guarding/rebound), BP, pulse, skin turgor, Temp.";
+      planText = "1. Assess dehydration & start ORS / IV fluids if indicated.\n2. Rule out surgical abdomen.\n3. Symptomatic relief per MO.";
+      hindiSummary = "आपने पेट दर्द या उल्टी-दस्त की समस्या बताई है। डॉक्टर जांच करके जरूरी दवा और सलाह देंगे।";
+    }
+
+    var symList = sym.length > 0 ? sym.join(", ") : "reported symptoms";
+    return {
+      urgent: urgent,
+      alert: (urgent ? "⚠ " : "● ") + flagReason,
+      S: "Patient reports " + symList + " (" + duration + "). Verbatim: \"" + text.trim() + "\"",
+      O: objective,
+      A: assessment,
+      P: planText,
+      hindi: hindiSummary
+    };
+  }
+
+  function renderOutput(r) {
+    var al = document.getElementById("triageAlert");
+    al.className = r.urgent ? "alert-urgent" : "alert-mod";
+    al.innerText = r.alert;
+    document.getElementById("outS").innerText = r.S;
+    document.getElementById("outO").innerText = r.O;
+    document.getElementById("outA").innerText = r.A;
+    document.getElementById("outP").innerText = r.P;
+    document.getElementById("hindiOutput").innerText = r.hindi;
+  }
+
+  function processIntake() {
+    var text = document.getElementById("patientInput").value.trim();
+    if (!text) return;
+    var mode = document.getElementById("engineMode").value;
+    var status = document.getElementById("statusBadge");
+
+    if (mode === "openai") {
+      var key = document.getElementById("apiKey").value.trim();
+      if (!key) { alert("Enter your OpenAI API key or switch to Built-in Clinical Engine."); return; }
+      status.innerText = "● Analyzing via GPT-4o-mini...";
+      fetch("https://openai.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          response_format: { type: "json_object" },
+          messages: [
+            { role: "system", content: "You are Bolo, an Indian PHC clinical triage AI. Return JSON with keys: urgent (boolean), alert (string), S (string), O (string), A (string), P (string), hindi (polite Hindi confirmation read-back)." },
+            { role: "user", content: text }
+          ]
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        renderOutput(JSON.parse(data.choices.item(0).message.content));
+        status.innerText = "● Live AI Complete";
+      })
+      .catch(function() {
+        renderOutput(analyzeLocally(text));
+        status.innerText = "● Built-in Engine Used";
+      });
+      return;
+    }
+
+    renderOutput(analyzeLocally(text));
+    status.innerText = "● Triage Generated";
+  }
+
+  document.getElementById("analyzeBtn").addEventListener("click", processIntake);
+
+  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recognition = null;
+  var isListening = false;
+
+  document.getElementById("micBtn").addEventListener("click", function() {
+    var btn = this;
+    var status = document.getElementById("statusBadge");
+
+    if (!SpeechRec) {
+      alert("Voice dictation requires Chrome, Edge, or Safari over HTTPS.");
+      return;
+    }
+
+    if (!isListening) {
+      recognition = new SpeechRec();
+      recognition.lang = "hi-IN";
+      recognition.interimResults = true;
+      recognition.onstart = function() {
+        isListening = true;
+        btn.classList.add("recording");
+        btn.innerText = "⏹ Stop Mic";
+        status.innerText = "● Listening (Speak Hindi/Hinglish)...";
+      };
+      recognition.onresult = function(e) {
+        var transcript = "";
+        for (var i = 0; i < e.results.length; i++) {
+          transcript += e.results[i].transcript;
+        }
+        document.getElementById("patientInput").value = transcript;
+      };
+      recognition.onerror = function(e) {
+        isListening = false;
+        btn.classList.remove("recording");
+        btn.innerHTML = "🎤 Speak (Mic)";
+        status.innerText = "● Mic Error (" + e.error + ")";
+      };
+      recognition.onend = function() {
+        isListening = false;
+        btn.classList.remove("recording");
+        btn.innerHTML = "🎤 Speak (Mic)";
+        processIntake();
+      };
+      recognition.start();
+    } else {
+      recognition.stop();
+    }
+  });
+
+  document.getElementById("listenBtn").addEventListener("click", function() {
+    if (!("speechSynthesis" in window)) return;
+    var utter = new SpeechSynthesisUtterance(document.getElementById("hindiOutput").innerText);
+    utter.lang = "hi-IN";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utter);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", function() {
+    var note = "BOLO CLINICAL SOAP NOTE\nS: " + document.getElementById("outS").innerText + "\nO: " + document.getElementById("outO").innerText + "\nA: " + document.getElementById("outA").innerText + "\nP: " + document.getElementById("outP").innerText;
+    navigator.clipboard.writeText(note);
+    document.getElementById("statusBadge").innerText = "● SOAP Copied";
+  });
+</script>
+</body>
+</html>
 
