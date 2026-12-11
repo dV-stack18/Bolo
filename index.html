@@ -9,65 +9,48 @@
     body { background: #070d19; color: #f1f5f9; line-height: 1.55; }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
-
-    /* Navbar */
-    nav { background: rgba(11, 18, 34, 0.95); border-bottom: 1px solid #1e293b; padding: 14px 0; position: sticky; top: 0; z-index: 30; }
+    nav { background: #0b1222; border-bottom: 1px solid #1e293b; padding: 14px 0; position: sticky; top: 0; z-index: 30; }
     .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; }
     .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: #10b981; color: #042f1e; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
-    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .btn-gh { background: #1e293b; color: #fff; padding: 8px 14px; border-radius: 8px; border: 1px solid #334155; font-size: 13px; font-weight: 600; transition: 0.15s; }
-    .btn-gh:hover { border-color: #10b981; color: #34d399; }
-
-    /* Hero */
-    .hero { padding: 48px 0 32px; text-align: center; }
+    .btn-gh { background: #1e293b; color: #fff; padding: 8px 14px; border-radius: 8px; border: 1px solid #334155; font-size: 13px; font-weight: 600; }
+    .hero { padding: 44px 0 28px; text-align: center; }
     .tag { display: inline-block; font-size: 12px; font-weight: 600; color: #34d399; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 5px 14px; border-radius: 99px; margin-bottom: 14px; }
-    .hero h1 { font-size: 38px; font-weight: 800; color: #fff; max-width: 780px; margin: 0 auto 12px; line-height: 1.18; }
+    .hero h1 { font-size: 36px; font-weight: 800; color: #fff; max-width: 780px; margin: 0 auto 12px; line-height: 1.18; }
     .hero h1 span { color: #34d399; }
-    .hero p { font-size: 15.5px; color: #94a3b8; max-width: 660px; margin: 0 auto 24px; }
-
-    /* Stats */
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; }
+    .hero p { font-size: 15.5px; color: #94a3b8; max-width: 660px; margin: 0 auto; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 28px 0 32px; }
     .stat-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; text-align: center; }
     .stat-num { font-size: 24px; font-weight: 800; color: #34d399; }
     .stat-lbl { font-size: 12.5px; color: #94a3b8; margin-top: 4px; }
-
-    /* App Console */
-    .console { background: #111827; border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .console { background: #111827; border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; margin-bottom: 36px; }
     .console-bar { padding: 14px 20px; background: #0f172a; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .mode-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .mode-controls select, .mode-controls input { background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
     .grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; padding: 20px; }
     @media (max-width: 760px) { .grid, .stats, .cols-3 { grid-template-columns: 1fr; } .hero h1 { font-size: 28px; } }
-
     .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; }
     .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #34d399; font-weight: 700; margin-bottom: 8px; display: block; }
     .card select, .card textarea { width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 13.5px; margin-bottom: 12px; }
     .card textarea { resize: vertical; min-height: 92px; }
-
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 700; transition: 0.15s; }
+    button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 700; }
     .btn-mic { background: #e11d48; color: #fff; }
-    .btn-mic.recording { background: #be123c; outline: 2px solid #fda4af; }
+    .btn-mic.recording { background: #9f1239; outline: 2px solid #fda4af; }
     .btn-primary { background: #10b981; color: #042f1e; flex: 1; }
-    .btn-primary:hover { background: #34d399; }
     .btn-sky { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
-
     .hindi-box { margin-top: 14px; background: #111827; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-size: 13.5px; color: #e2e8f0; }
     .alert-urgent { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.5); color: #fda4af; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; }
     .alert-mod { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.5); color: #fcd34d; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; }
-
     .soap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 540px) { .soap-grid { grid-template-columns: 1fr; } }
     .soap-item { background: #111827; border: 1px solid #1e293b; border-radius: 8px; padding: 11px; }
     .soap-item h4 { margin: 0 0 5px; font-size: 11px; color: #34d399; text-transform: uppercase; }
     .soap-item p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #cbd5e1; white-space: pre-line; }
-
-    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
     .info-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; }
     .info-card h3 { font-size: 16px; color: #fff; margin-bottom: 6px; }
     .info-card p { font-size: 13.5px; color: #94a3b8; }
-
     footer { border-top: 1px solid #1e293b; padding: 24px 0; text-align: center; font-size: 13px; color: #64748b; }
   </style>
 </head>
@@ -76,9 +59,7 @@
 <nav>
   <div class="container nav-inner">
     <div class="logo"><div class="logo-badge">ब</div> Bolo</div>
-    <div class="nav-right">
-      <a class="btn-gh" href="https://github.com" target="_blank" rel="noopener">GitHub Repo (dV-stack18/Bolo) &rarr;</a>
-    </div>
+    <a class="btn-gh" href="https://github.com" target="_blank" rel="noopener">GitHub Repo (dV-stack18/Bolo) &rarr;</a>
   </div>
 </nav>
 
@@ -95,7 +76,6 @@
     <div class="stat-card"><div class="stat-num">3-Step</div><div class="stat-lbl">Voice Intake &rarr; English SOAP &rarr; Hindi Read-Back</div></div>
   </div>
 
-  <!-- Fully Interactive Live App -->
   <div class="console">
     <div class="console-bar">
       <div style="display:flex;align-items:center;gap:10px;">
@@ -103,46 +83,243 @@
         <span id="statusBadge" style="font-size:12px;color:#34d399;">● Ready</span>
       </div>
       <div class="mode-controls">
-        <select id="engineMode" onchange="toggleKey()">
+        <select id="engineMode">
           <option value="smart">Built-in Clinical Engine (No Key Needed)</option>
-          <option value="openai">Live OpenAI API (Whisper + GPT-4o-mini)</option>
+          <option value="openai">Live OpenAI API (GPT-4o-mini)</option>
         </select>
         <input id="apiKey" type="password" placeholder="sk-... OpenAI Key" style="display:none;width:190px;" />
       </div>
     </div>
 
     <div class="grid">
-      <!-- Left: Voice & Custom Text Input -->
       <div class="card">
         <span class="lbl">1. Patient Voice or Custom Symptom Input</span>
-        <select id="quickFill" onchange="loadQuickFill()">
+        <select id="quickFill">
           <option value="">-- Or pick a quick PHC example --</option>
           <option value="chest">54M: Chest pain radiating to left arm + sweating</option>
           <option value="fever">28F: 3-day high fever + eye pain + body ache</option>
           <option value="child">4Y Child: High fever + rapid breathing (pasliyan chalna)</option>
         </select>
 
-        <textarea id="patientInput" placeholder="Type or speak any symptoms in Hindi, Hinglish, or English... e.g., 'Mujhe kal se pet mein tez dard aur ulti ho rahi hai'">Doctor sahab, subah se mere seene mein bhari dard ho raha hai, baaye haath tak ja raha hai aur bahut paseena aa raha hai.</textarea>
+        <textarea id="patientInput" placeholder="Type or speak any symptoms in Hindi, Hinglish, or English...">Doctor sahab, subah se mere seene mein bhari dard ho raha hai, baaye haath tak ja raha hai aur bahut paseena aa raha hai.</textarea>
 
         <div class="btn-row">
-          <button id="micBtn" class="btn-mic" onclick="toggleMic()">&#127908; Speak (Mic)</button>
-          <button class="btn-primary" onclick="processIntake()">Analyze &amp; Generate SOAP &rarr;</button>
+          <button id="micBtn" type="button" class="btn-mic">&#127908; Speak (Mic)</button>
+          <button id="analyzeBtn" type="button" class="btn-primary">Analyze &amp; Generate SOAP &rarr;</button>
         </div>
 
         <div class="hindi-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <span class="lbl" style="color:#38bdf8;margin:0;">3. Spoken Confirmation (Hindi)</span>
-            <button class="btn-sky" style="padding:5px 10px;font-size:12px;" onclick="speakHindi()">&#128266; Listen</button>
+            <button id="listenBtn" type="button" class="btn-sky" style="padding:5px 10px;font-size:12px;">&#128266; Listen</button>
           </div>
           <div id="hindiOutput">आपने बताया कि सुबह से आपके सीने में भारी दर्द है जो बाएं हाथ तक जा रहा है और पसीना आ रहा है। डॉक्टर को तुरंत सूचित किया जा रहा है।</div>
         </div>
       </div>
 
-      <!-- Right: Live SOAP Output -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <span class="lbl" style="margin:0;">2. Doctor Clinical View (English SOAP)</span>
-          <button onclick="copySoap()" style="background:#1e293b;color:#94a3b8;padding:4px 10px;font-size:11.5px;">Copy Note</button>
+          <button id="copyBtn" type="button" style="background:#1e293b;color:#94a3b8;padding:4px 10px;font-size:11.5px;">Copy Note</button>
         </div>
 
         <div id="triageAlert" class="alert-urgent">
+          <strong>&#9888; RED FLAG — HIGH PRIORITY:</strong> Heavy chest pain radiating to left arm with diaphoresis. Immediate 12-lead ECG &amp; emergency MO review required.
+        </div>
+
+        <div class="soap-grid">
+          <div class="soap-item"><h4>S — Subjective</h4><p id="outS">Acute heavy chest pain since morning radiating to left arm, associated with profuse sweating.</p></div>
+          <div class="soap-item"><h4>O — Objective (Next)</h4><p id="outO">Stat 12-lead ECG, bilateral BP, HR, SpO2, Respiratory Rate.</p></div>
+          <div class="soap-item"><h4>A — Assessment</h4><p id="outA">Suspected Acute Coronary Syndrome (ACS) / Unstable Angina.</p></div>
+Use code with caution.
+P — Plan1. Immediate emergency triage.
+2. Stat ECG & Troponin.
+3. Urgent physician consult.
+
+
+
+1. Natural Vernacular Speech
+Patients speak naturally in Hindi, Hinglish, or regional dialects—eliminating English literacy barriers at clinic registration.
+2. Automated SOAP & Red Flags
+Maps colloquial Indian symptom descriptions into structured English clinical records and highlights life-threatening danger signs.
+3. Containerized Docker Stack
+Full-stack architecture available at github.com/dV-stack18/Bolo with one-command deployment.
+Bolo — Ambient Voice Triage for Indian Clinics • github.com
+
+var PRESETS = {
+chest: "Doctor sahab, subah se mere seene mein bhari dard ho raha hai, baaye haath tak ja raha hai aur bahut paseena aa raha hai.",
+fever: "Teen din se tez bukhar aa raha hai, sar mein dard hai aur aankhon ke peeche dard aur body ache ho raha hai.",
+child: "Mere 4 saal ke bete ko kal raat se tez bukhar hai aur aaj subah se uski saans bahut tez chal rahi hai, pasliyan chal rahi hain."
+};
+document.getElementById("engineMode").addEventListener("change", function() {
+document.getElementById("apiKey").style.display = this.value === "openai" ? "inline-block" : "none";
+});
+document.getElementById("quickFill").addEventListener("change", function() {
+if (this.value && PRESETS[this.value]) {
+document.getElementById("patientInput").value = PRESETS[this.value];
+processIntake();
+}
+});
+function analyzeLocally(text) {
+var t = text.toLowerCase();
+var sym = new Array();
+var urgent = false;
+var flagReason = "Routine outpatient evaluation. Screen for red-flag progression during consult.";
+var assessment = "Undifferentiated outpatient presentation requiring targeted clinical exam.";
+var objective = "Record baseline vitals: Temperature, BP, Heart Rate, SpO2, Respiratory Rate.";
+var planText = "1. Doctor consultation with pre-structured intake note.\n2. Targeted physical examination.";
+var hindiSummary = "आपके लक्षण दर्ज कर लिए गए हैं और डॉक्टर के लिए अंग्रेजी में क्लिनिकल नोट तैयार कर दिया गया है।";
+if (/seene|chest|chhati|dil/.test(t)) sym.push("chest pain/heaviness");
+if (/paseena|sweat/.test(t)) sym.push("diaphoresis (sweating)");
+if (/saans|breath|ghutan|pasli/.test(t)) sym.push("dyspnea / rapid breathing");
+if (/bukhar|fever|tapman/.test(t)) sym.push("fever");
+if (/sar|head|sir/.test(t)) sym.push("headache");
+if (/pet|stomach|abdom/.test(t)) sym.push("abdominal pain");
+if (/ulti|vomit|chakkar|dizziness|behosh/.test(t)) sym.push("vomiting / dizziness");
+if (/khansi|cough|gala|throat/.test(t)) sym.push("cough / sore throat");
+if (/dast|loose|diarr/.test(t)) sym.push("loose stools");
+var duration = "recent onset";
+if (/subah|morning/.test(t)) duration = "since morning";
+else if (/kal|yesterday|raat/.test(t)) duration = "since yesterday";
+else if (/teen din|3 day|3 din/.test(t)) duration = "for 3 days";
+else if (/do din|2 day|2 din/.test(t)) duration = "for 2 days";
+if (/seene|chest|chhati/.test(t) && /dard|pain|bhari/.test(t)) {
+urgent = true;
+flagReason = "RED FLAG — HIGH PRIORITY: Retrosternal/chest pain with radiation/diaphoresis. Immediate 12-lead ECG & MO consult required.";
+assessment = "Suspected Acute Coronary Syndrome (ACS) / Unstable Angina — rule out acute MI.";
+objective = "Stat 12-lead ECG, bilateral BP, HR, SpO2, auscultation.";
+planText = "1. Immediate priority triage to emergency bay.\n2. Stat 12-lead ECG & cardiac enzymes.\n3. Urgent Medical Officer evaluation.";
+hindiSummary = "आपने सीने में दर्द की शिकायत बताई है। यह गंभीर हो सकता है, इसलिए डॉक्टर को तुरंत प्राथमिकता पर सूचित किया जा रहा है।";
+} else if (/saans|pasli|behosh|unconscious|khoon|blood/.test(t)) {
+urgent = true;
+flagReason = "RED FLAG — URGENT TRIAGE: Respiratory distress / danger signs detected. Immediate pulse oximetry & MO review.";
+assessment = "Acute respiratory compromise or systemic danger sign requiring urgent stabilization.";
+objective = "Immediate SpO2, Respiratory Rate (1 full min), BP, HR, Temp.";
+planText = "1. Immediate SpO2 check & supplemental O2 if < 92%.\n2. Urgent physician assessment.\n3. Stabilize airway/breathing/circulation.";
+hindiSummary = "आपने सांस लेने में तकलीफ या गंभीर लक्षण बताए हैं। आपको तुरंत डॉक्टर को दिखाया जा रहा है।";
+} else if (/bukhar|fever/.test(t)) {
+assessment = "Acute febrile illness — evaluate for Dengue, Malaria, Typhoid, or Viral URI.";
+objective = "Temperature, pulse, BP (pulse pressure), hydration check, throat/chest exam.";
+planText = "1. CBC with platelet count, Dengue NS1 / Malaria antigen if >48h.\n2. Oral hydration & antipyretic (Paracetamol).\n3. Return immediately if vomiting or bleeding develops.";
+hindiSummary = "आपने बुखार और संबंधित लक्षण बताए हैं। डॉक्टर आपकी जांच और आवश्यक ब्लड टेस्ट लिखेंगे।";
+} else if (/pet|stomach|ulti|dast/.test(t)) {
+assessment = "Acute gastroenteritis vs. acute abdomen — assess hydration and tenderness.";
+objective = "Abdominal palpation (guarding/rebound), BP, pulse, skin turgor, Temp.";
+planText = "1. Assess dehydration & start ORS / IV fluids if indicated.\n2. Rule out surgical abdomen.\n3. Symptomatic relief per MO.";
+hindiSummary = "आपने पेट दर्द या उल्टी-दस्त की समस्या बताई है। डॉक्टर जांच करके जरूरी दवा और सलाह देंगे।";
+}
+var symList = sym.length > 0 ? sym.join(", ") : "reported symptoms";
+return {
+urgent: urgent,
+alert: (urgent ? "⚠ " : "● ") + flagReason,
+S: "Patient reports " + symList + " (" + duration + "). Verbatim: "" + text.trim() + """,
+O: objective,
+A: assessment,
+P: planText,
+hindi: hindiSummary
+};
+}
+function renderOutput(r) {
+var al = document.getElementById("triageAlert");
+al.className = r.urgent ? "alert-urgent" : "alert-mod";
+al.innerText = r.alert;
+document.getElementById("outS").innerText = r.S;
+document.getElementById("outO").innerText = r.O;
+document.getElementById("outA").innerText = r.A;
+document.getElementById("outP").innerText = r.P;
+document.getElementById("hindiOutput").innerText = r.hindi;
+}
+function processIntake() {
+var text = document.getElementById("patientInput").value.trim();
+if (!text) return;
+var mode = document.getElementById("engineMode").value;
+var status = document.getElementById("statusBadge");
+if (mode === "openai") {
+var key = document.getElementById("apiKey").value.trim();
+if (!key) { alert("Enter your OpenAI API key or switch to Built-in Clinical Engine."); return; }
+status.innerText = "● Analyzing via GPT-4o-mini...";
+fetch("openai.com", {
+method: "POST",
+headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+body: JSON.stringify({
+model: "gpt-4o-mini",
+response_format: { type: "json_object" },
+messages: [
+{ role: "system", content: "You are Bolo, an Indian PHC clinical triage AI. Return JSON with keys: urgent (boolean), alert (string), S (string), O (string), A (string), P (string), hindi (polite Hindi confirmation read-back)." },
+{ role: "user", content: text }
+]
+})
+})
+.then(function(res) { return res.json(); })
+.then(function(data) {
+renderOutput(JSON.parse(data.choices.item(0).message.content));
+status.innerText = "● Live AI Complete";
+})
+.catch(function() {
+renderOutput(analyzeLocally(text));
+status.innerText = "● Built-in Engine Used";
+});
+return;
+}
+renderOutput(analyzeLocally(text));
+status.innerText = "● Triage Generated";
+}
+document.getElementById("analyzeBtn").addEventListener("click", processIntake);
+var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+var recognition = null;
+var isListening = false;
+document.getElementById("micBtn").addEventListener("click", function() {
+var btn = this;
+var status = document.getElementById("statusBadge");
+if (!SpeechRec) {
+alert("Voice dictation requires Chrome, Edge, or Safari over HTTPS.");
+return;
+}
+if (!isListening) {
+recognition = new SpeechRec();
+recognition.lang = "hi-IN";
+recognition.interimResults = true;
+recognition.onstart = function() {
+isListening = true;
+btn.classList.add("recording");
+btn.innerText = "⏹ Stop Mic";
+status.innerText = "● Listening (Speak Hindi/Hinglish)...";
+};
+recognition.onresult = function(e) {
+var transcript = "";
+for (var i = 0; i < e.results.length; i++) {
+transcript += e.results[i][0].transcript;
+}
+document.getElementById("patientInput").value = transcript;
+};
+recognition.onerror = function(e) {
+isListening = false;
+btn.classList.remove("recording");
+btn.innerHTML = "🎤 Speak (Mic)";
+status.innerText = "● Mic Error (" + e.error + ")";
+};
+recognition.onend = function() {
+isListening = false;
+btn.classList.remove("recording");
+btn.innerHTML = "🎤 Speak (Mic)";
+processIntake();
+};
+recognition.start();
+} else {
+recognition.stop();
+}
+});
+document.getElementById("listenBtn").addEventListener("click", function() {
+if (!("speechSynthesis" in window)) return;
+var utter = new SpeechSynthesisUtterance(document.getElementById("hindiOutput").innerText);
+utter.lang = "hi-IN";
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(utter);
+});
+document.getElementById("copyBtn").addEventListener("click", function() {
+var note = "BOLO CLINICAL SOAP NOTE\nS: " + document.getElementById("outS").innerText + "\nO: " + document.getElementById("outO").innerText + "\nA: " + document.getElementById("outA").innerText + "\nP: " + document.getElementById("outP").innerText;
+navigator.clipboard.writeText(note);
+document.getElementById("statusBadge").innerText = "● SOAP Copied";
+});
+
+
