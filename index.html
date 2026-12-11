@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bolo — Ambient Voice Triage for Indian Clinics</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #070d19; color: #f1f5f9; line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    nav { background: rgba(11, 18, 34, 0.95); border-bottom: 1px solid #1e293b; padding: 14px 0; position: sticky; top: 0; z-index: 30; }
+    .nav-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: #fff; }
+    .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: #10b981; color: #042f1e; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-gh { background: #1e293b; color: #fff; padding: 8px 14px; border-radius: 8px; border: 1px solid #334155; font-size: 13px; font-weight: 600; transition: 0.15s; }
+    .btn-gh:hover { border-color: #10b981; color: #34d399; }
+
+    /* Hero */
+    .hero { padding: 48px 0 32px; text-align: center; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; color: #34d399; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.3); padding: 5px 14px; border-radius: 99px; margin-bottom: 14px; }
+    .hero h1 { font-size: 38px; font-weight: 800; color: #fff; max-width: 780px; margin: 0 auto 12px; line-height: 1.18; }
+    .hero h1 span { color: #34d399; }
+    .hero p { font-size: 15.5px; color: #94a3b8; max-width: 660px; margin: 0 auto 24px; }
+
+    /* Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 36px; }
+    .stat-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; text-align: center; }
+    .stat-num { font-size: 24px; font-weight: 800; color: #34d399; }
+    .stat-lbl { font-size: 12.5px; color: #94a3b8; margin-top: 4px; }
+
+    /* App Console */
+    .console { background: #111827; border: 1px solid #1f2937; border-radius: 16px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .console-bar { padding: 14px 20px; background: #0f172a; border-bottom: 1px solid #1f2937; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .mode-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mode-controls select, .mode-controls input { background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 8px; padding: 7px 10px; font-size: 12.5px; }
+    .grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; padding: 20px; }
+    @media (max-width: 760px) { .grid, .stats, .cols-3 { grid-template-columns: 1fr; } .hero h1 { font-size: 28px; } }
+
+    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 16px; }
+    .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #34d399; font-weight: 700; margin-bottom: 8px; display: block; }
+    .card select, .card textarea { width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 13.5px; margin-bottom: 12px; }
+    .card textarea { resize: vertical; min-height: 92px; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button { cursor: pointer; border: none; border-radius: 8px; padding: 10px 14px; font-size: 13px; font-weight: 700; transition: 0.15s; }
+    .btn-mic { background: #e11d48; color: #fff; }
+    .btn-mic.recording { background: #be123c; outline: 2px solid #fda4af; }
+    .btn-primary { background: #10b981; color: #042f1e; flex: 1; }
+    .btn-primary:hover { background: #34d399; }
+    .btn-sky { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+
+    .hindi-box { margin-top: 14px; background: #111827; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; font-size: 13.5px; color: #e2e8f0; }
+    .alert-urgent { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.5); color: #fda4af; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; }
+    .alert-mod { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.5); color: #fcd34d; padding: 11px 13px; border-radius: 8px; font-size: 12.5px; margin-bottom: 14px; }
+
+    .soap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 540px) { .soap-grid { grid-template-columns: 1fr; } }
+    .soap-item { background: #111827; border: 1px solid #1e293b; border-radius: 8px; padding: 11px; }
+    .soap-item h4 { margin: 0 0 5px; font-size: 11px; color: #34d399; text-transform: uppercase; }
+    .soap-item p { margin: 0; font-size: 12.5px; line-height: 1.45; color: #cbd5e1; white-space: pre-line; }
+
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+    .info-card { background: #0f172a; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; }
+    .info-card h3 { font-size: 16px; color: #fff; margin-bottom: 6px; }
+    .info-card p { font-size: 13.5px; color: #94a3b8; }
+
+    footer { border-top: 1px solid #1e293b; padding: 24px 0; text-align: center; font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="logo"><div class="logo-badge">ब</div> Bolo</div>
+    <div class="nav-right">
+      <a class="btn-gh" href="https://github.com" target="_blank" rel="noopener">GitHub Repo (dV-stack18/Bolo) &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <section class="hero">
+    <span class="tag">Ambient Voice Triage for Indian PHCs &amp; Outpatient Clinics</span>
+    <h1>Turn 2-Minute Clinic Chaos into <span>Safe, Structured Care</span></h1>
+    <p>Speak into your mic or type any patient symptoms in Hindi, Hinglish, or English. Bolo dynamically generates a clinical SOAP note, detects red-flag emergencies, and speaks back confirmation in Hindi.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num">&lt; 2 Min</div><div class="stat-lbl">Average Indian OPD consultation window</div></div>
+    <div class="stat-card"><div class="stat-num">50%+</div><div class="stat-lbl">Reduction in intake &amp; documentation time</div></div>
+    <div class="stat-card"><div class="stat-num">3-Step</div><div class="stat-lbl">Voice Intake &rarr; English SOAP &rarr; Hindi Read-Back</div></div>
+  </div>
+
+  <!-- Fully Interactive Live App -->
+  <div class="console">
+    <div class="console-bar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <strong style="color:#fff;font-size:14.5px;">Bolo Live Triage Engine</strong>
+        <span id="statusBadge" style="font-size:12px;color:#34d399;">● Ready</span>
+      </div>
+      <div class="mode-controls">
+        <select id="engineMode" onchange="toggleKey()">
+          <option value="smart">Built-in Clinical Engine (No Key Needed)</option>
+          <option value="openai">Live OpenAI API (Whisper + GPT-4o-mini)</option>
+        </select>
+        <input id="apiKey" type="password" placeholder="sk-... OpenAI Key" style="display:none;width:190px;" />
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- Left: Voice & Custom Text Input -->
+      <div class="card">
+        <span class="lbl">1. Patient Voice or Custom Symptom Input</span>
+        <select id="quickFill" onchange="loadQuickFill()">
+          <option value="">-- Or pick a quick PHC example --</option>
+          <option value="chest">54M: Chest pain radiating to left arm + sweating</option>
+          <option value="fever">28F: 3-day high fever + eye pain + body ache</option>
+          <option value="child">4Y Child: High fever + rapid breathing (pasliyan chalna)</option>
+        </select>
+
+        <textarea id="patientInput" placeholder="Type or speak any symptoms in Hindi, Hinglish, or English... e.g., 'Mujhe kal se pet mein tez dard aur ulti ho rahi hai'">Doctor sahab, subah se mere seene mein bhari dard ho raha hai, baaye haath tak ja raha hai aur bahut paseena aa raha hai.</textarea>
+
+        <div class="btn-row">
+          <button id="micBtn" class="btn-mic" onclick="toggleMic()">&#127908; Speak (Mic)</button>
+          <button class="btn-primary" onclick="processIntake()">Analyze &amp; Generate SOAP &rarr;</button>
+        </div>
+
+        <div class="hindi-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span class="lbl" style="color:#38bdf8;margin:0;">3. Spoken Confirmation (Hindi)</span>
+            <button class="btn-sky" style="padding:5px 10px;font-size:12px;" onclick="speakHindi()">&#128266; Listen</button>
+          </div>
+          <div id="hindiOutput">आपने बताया कि सुबह से आपके सीने में भारी दर्द है जो बाएं हाथ तक जा रहा है और पसीना आ रहा है। डॉक्टर को तुरंत सूचित किया जा रहा है।</div>
+        </div>
+      </div>
+
+      <!-- Right: Live SOAP Output -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="lbl" style="margin:0;">2. Doctor Clinical View (English SOAP)</span>
+          <button onclick="copySoap()" style="background:#1e293b;color:#94a3b8;padding:4px 10px;font-size:11.5px;">Copy Note</button>
+        </div>
+
+        <div id="triageAlert" class="alert-urgent">
